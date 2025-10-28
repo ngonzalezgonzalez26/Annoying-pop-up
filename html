@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Popup Simulation Lab</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin: 5px;
+      cursor: pointer;
+    }
+  </style>
+  <script>
+    let popupCount = 0;
+    let maxPopups = 10;
+    let popupInterval;
+
+    function getRandomMessage() {
+      const messages = [
+        "This is an annoying popup!",
+        "Try to click OK fast!",
+        "Popups can be frustrating!",
+        "Another popup appears!",
+        "Keep going, don't give up!"
+      ];
+      return messages[Math.floor(Math.random() * messages.length)];
+    }
+
+    function startPopups() {
+      popupCount = 0;
+      popupInterval = setInterval(() => {
+        if (popupCount < maxPopups) {
+          alert(getRandomMessage() + " (#" + (popupCount + 1) + ")");
+          popupCount++;
+        } else {
+          clearInterval(popupInterval);
+          alert("All done! Popup sequence ended.");
+        }
+      }, 1500); // every 1.5 seconds
+    }
+
+    function stopPopups() {
+      clearInterval(popupInterval);
+      alert("Popups manually stopped.");
+    }
+  </script>
+</head>
+<body>
+  <h1>Popup Simulation Lab</h1>
+  <p>This lab simulates repetitive popups to show how annoying they can be.</p>
+  <button onclick="startPopups()">Start Popups</button>
+  <button onclick="stopPopups()">Stop Popups</button>
+</body>
+</html>
